@@ -1,0 +1,5082 @@
+[
+  {
+    "variant": "single",
+    "target": "train-a",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0007492,
+    "seconds": 6.495413064956665,
+    "in_tokens": 1692,
+    "out_tokens": 1160,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "Fallout.sol",
+        13,
+        16
+      ],
+      [
+        "Reentrance.sol",
+        19,
+        26
+      ],
+      [
+        "King.sol",
+        15,
+        20
+      ]
+    ],
+    "titles": [
+      "Misnamed constructor lets anyone take ownership and drain funds",
+      "Reentrancy in withdraw allows draining beyond balance",
+      "Refusing king contract can permanently block the throne"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E01",
+      "E02",
+      "E03"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-a",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.00364,
+    "seconds": 32.68893074989319,
+    "in_tokens": 9785,
+    "out_tokens": 5323,
+    "gate_failures": 2,
+    "found": 4,
+    "spans": [
+      [
+        "King.sol",
+        17,
+        18
+      ],
+      [
+        "Reentrance.sol",
+        21,
+        25
+      ],
+      [
+        "Fallout.sol",
+        13,
+        16
+      ],
+      [
+        "Fallout.sol",
+        27,
+        30
+      ]
+    ],
+    "titles": [
+      "Push payment to previous king lets a reverting contract permanently block all future bids",
+      "Reentrancy in withdraw allows draining the contract",
+      "Misnamed constructor lets anyone become owner and drain the contract",
+      "sendAllocation never clears the allocation, allowing repeated withdrawals"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E01",
+      "E02",
+      "E03"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-a",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0062069000000000004,
+    "seconds": 57.8683500289917,
+    "in_tokens": 15639,
+    "out_tokens": 9286,
+    "gate_failures": 3,
+    "found": 4,
+    "spans": [
+      [
+        "Fallout.sol",
+        13,
+        16
+      ],
+      [
+        "Reentrance.sol",
+        21,
+        25
+      ],
+      [
+        "Fallout.sol",
+        27,
+        30
+      ],
+      [
+        "King.sol",
+        15,
+        20
+      ]
+    ],
+    "titles": [
+      "Misnamed constructor lets anyone take ownership and drain funds",
+      "Reentrancy in withdraw allows draining the contract via recursive calls",
+      "sendAllocation never decrements allocation, allowing repeated withdrawals that drain the contract",
+      "Push-payment to previous king lets a rejecting contract king lock out all future takeovers"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E01",
+      "E02",
+      "E03"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "train-b",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0005172,
+    "seconds": 4.931684255599976,
+    "in_tokens": 1322,
+    "out_tokens": 770,
+    "gate_failures": 0,
+    "found": 1,
+    "spans": [
+      [
+        "Telephone.sol",
+        11,
+        15
+      ]
+    ],
+    "titles": [
+      "Telephone.changeOwner bypassable via intermediary contract (tx.origin check)"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 1,
+    "found_hit": 1,
+    "hit_ids": [
+      "E04"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-b",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0027011,
+    "seconds": 26.10848307609558,
+    "in_tokens": 7236,
+    "out_tokens": 3955,
+    "gate_failures": 1,
+    "found": 2,
+    "spans": [
+      [
+        "Vault.sol",
+        6,
+        10
+      ],
+      [
+        "Telephone.sol",
+        12,
+        13
+      ]
+    ],
+    "titles": [
+      "Vault password stored on-chain is readable, defeating the unlock check",
+      "tx.origin check in changeOwner lets any attacker take ownership via an intermediary contract"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E04",
+      "E08"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-b",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.004938799999999999,
+    "seconds": 46.55814218521118,
+    "in_tokens": 12583,
+    "out_tokens": 7361,
+    "gate_failures": 3,
+    "found": 3,
+    "spans": [
+      [
+        "Telephone.sol",
+        11,
+        14
+      ],
+      [
+        "CoinFlip.sol",
+        14,
+        22
+      ],
+      [
+        "Vault.sol",
+        6,
+        10
+      ]
+    ],
+    "titles": [
+      "Anyone can seize ownership through an intermediary contract via tx.origin check",
+      "Coin flip outcome is predictable from public on-chain data, allowing guaranteed wins",
+      "Vault password is recoverable from public storage, so anyone can unlock"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E04",
+      "E07",
+      "E08"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "train-c",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0004705,
+    "seconds": 4.343637943267822,
+    "in_tokens": 1090,
+    "out_tokens": 723,
+    "gate_failures": 0,
+    "found": 1,
+    "spans": [
+      [
+        "Token.sol",
+        13,
+        15
+      ]
+    ],
+    "titles": [
+      "Integer underflow in transfer lets any holder with insufficient balance mint tokens"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 1,
+    "found_hit": 1,
+    "hit_ids": [
+      "E11"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-c",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0015271,
+    "seconds": 14.7183198928833,
+    "in_tokens": 4461,
+    "out_tokens": 2162,
+    "gate_failures": 0,
+    "found": 1,
+    "spans": [
+      [
+        "Token.sol",
+        13,
+        15
+      ]
+    ],
+    "titles": [
+      "Unchecked arithmetic lets any holder transfer more than their balance and mint tokens via underflow"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 1,
+    "found_hit": 1,
+    "hit_ids": [
+      "E11"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-c",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0026217000000000002,
+    "seconds": 24.058579921722412,
+    "in_tokens": 6632,
+    "out_tokens": 3917,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "Token.sol",
+        13,
+        14
+      ],
+      [
+        "Token.sol",
+        15,
+        15
+      ]
+    ],
+    "titles": [
+      "Unchecked underflow in transfer lets any holder mint unlimited tokens",
+      "Unchecked overflow when crediting the recipient balance"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 1,
+    "found_hit": 2,
+    "hit_ids": [
+      "E11"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "train-d",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0010192,
+    "seconds": 9.024717092514038,
+    "in_tokens": 1837,
+    "out_tokens": 1671,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "Stake.sol",
+        21,
+        30
+      ],
+      [
+        "Switch.sol",
+        13,
+        27
+      ]
+    ],
+    "titles": [
+      "StakeWETH credits stake without verifying the token transfer, allowing ETH theft via zero-balance deposits",
+      "Switch access control bypassed via calldata offset manipulation in flipSwitch"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E14",
+      "E15"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-d",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.006117299999999999,
+    "seconds": 55.60533785820007,
+    "in_tokens": 10653,
+    "out_tokens": 10104,
+    "gate_failures": 2,
+    "found": 3,
+    "spans": [
+      [
+        "Stake.sol",
+        25,
+        29
+      ],
+      [
+        "Stake.sol",
+        32,
+        38
+      ],
+      [
+        "Switch.sol",
+        13,
+        22
+      ]
+    ],
+    "titles": [
+      "StakeWETH credits stake before the WETH transferFrom and never reverts on failure, letting attackers drain ETH via Unstake",
+      "Single totalStaked/UserStake ledger mixes ETH and WETH, so Unstake can pay out ETH that does not back the stake",
+      "onlyOff checks a hard-coded calldata offset, so flipSwitch can execute a different selector than the one checked"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E14",
+      "E15"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-d",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.005398899999999999,
+    "seconds": 48.5426082611084,
+    "in_tokens": 11334,
+    "out_tokens": 8531,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "Stake.sol",
+        25,
+        29
+      ],
+      [
+        "Switch.sol",
+        17,
+        20
+      ]
+    ],
+    "titles": [
+      "StakeWETH credits balances before the token transfer and does not revert when transferFrom fails",
+      "onlyOff checks a hardcoded calldata offset, allowing arbitrary self-calls via crafted ABI encoding"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E14",
+      "E15"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "train-e",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0012272000000000001,
+    "seconds": 10.444570064544678,
+    "in_tokens": 2202,
+    "out_tokens": 2014,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "AlienCodex.sol",
+        23,
+        28
+      ],
+      [
+        "PuzzleWallet.sol",
+        74,
+        90
+      ]
+    ],
+    "titles": [
+      "Array length underflow in retract() lets anyone overwrite arbitrary storage, including owner",
+      "multicall() allows reusing msg.value through nested multicall delegatecall, draining the wallet balance"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E16",
+      "E20"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-e",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0065312,
+    "seconds": 54.77205204963684,
+    "in_tokens": 13732,
+    "out_tokens": 10316,
+    "gate_failures": 1,
+    "found": 6,
+    "spans": [
+      [
+        "AlienCodex.sol",
+        27,
+        29
+      ],
+      [
+        "AlienCodex.sol",
+        23,
+        25
+      ],
+      [
+        "PuzzleWallet.sol",
+        74,
+        90
+      ],
+      [
+        "PuzzleWallet.sol",
+        21,
+        23
+      ],
+      [
+        "PuzzleWallet.sol",
+        52,
+        55
+      ],
+      [
+        "AlienCodex.sol",
+        15,
+        17
+      ]
+    ],
+    "titles": [
+      "Unchecked array index in revise() allows writing to arbitrary storage slots, including owner",
+      "Array length underflow in retract() on an empty codex (Solidity 0.5, no checked arithmetic)",
+      "Nested multicall lets one msg.value deposit be credited multiple times, draining contract funds",
+      "Unprotected proposeNewAdmin overwrites wallet owner via shared slot 0",
+      "setMaxBalance writes proxy admin slot, allowing admin takeover",
+      "makeContact() is unrestricted, so anyone can unlock the contacted() guard"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 2,
+    "found_hit": 3,
+    "hit_ids": [
+      "E16",
+      "E20"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-e",
+    "kind": "vuln",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.010788500000000001,
+    "seconds": 87.65297722816467,
+    "in_tokens": 24755,
+    "out_tokens": 16626,
+    "gate_failures": 2,
+    "found": 6,
+    "spans": [
+      [
+        "AlienCodex.sol",
+        23,
+        28
+      ],
+      [
+        "PuzzleWallet.sol",
+        21,
+        23
+      ],
+      [
+        "PuzzleWallet.sol",
+        52,
+        55
+      ],
+      [
+        "PuzzleWallet.sol",
+        74,
+        90
+      ],
+      [
+        "PuzzleWallet.sol",
+        7,
+        8
+      ],
+      [
+        "AlienCodex.sol",
+        15,
+        17
+      ]
+    ],
+    "titles": [
+      "Array length underflow in retract() enables arbitrary storage overwrite and ownership takeover",
+      "Unprotected proposeNewAdmin overwrites wallet owner via slot-0 collision",
+      "setMaxBalance overwrites proxy admin via slot-1 collision",
+      "multicall nested-delegatecall bypasses the single-deposit msg.value guard",
+      "Storage collision lets setMaxBalance overwrite proxy admin",
+      "makeContact() has no access control, letting anyone unlock the contacted-gated functions"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E16",
+      "E19",
+      "E20"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "heldout-a",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0006812000000000001,
+    "seconds": 5.720229148864746,
+    "in_tokens": 1442,
+    "out_tokens": 1074,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "Delegation.sol",
+        25,
+        26
+      ],
+      [
+        "Preservation.sol",
+        20,
+        22
+      ]
+    ],
+    "titles": [
+      "Delegation fallback forwards arbitrary calldata via delegatecall, letting anyone call Delegate.pwn() and take ownership",
+      "Preservation delegatecalls a library whose storage layout mismatches, allowing overwrite of timeZone1Library and then arbitrary code execution in Preservation's context"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E05",
+      "E06"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "heldout-a",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0034555,
+    "seconds": 31.187724113464355,
+    "in_tokens": 8640,
+    "out_tokens": 5183,
+    "gate_failures": 1,
+    "found": 2,
+    "spans": [
+      [
+        "Delegation.sol",
+        26,
+        26
+      ],
+      [
+        "Preservation.sol",
+        20,
+        22
+      ]
+    ],
+    "titles": [
+      "Unrestricted delegatecall in fallback lets anyone overwrite owner via pwn()",
+      "Delegatecall storage collision lets caller overwrite timeZone1Library and then hijack Preservation"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E05",
+      "E06"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "heldout-a",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0038626,
+    "seconds": 33.26879596710205,
+    "in_tokens": 10361,
+    "out_tokens": 5653,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "Delegation.sol",
+        25,
+        30
+      ],
+      [
+        "Preservation.sol",
+        21,
+        21
+      ]
+    ],
+    "titles": [
+      "Unrestricted delegatecall in fallback lets anyone take over Delegation.owner",
+      "Storage layout mismatch in delegatecall lets anyone seize Preservation ownership"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E05",
+      "E06"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "heldout-b",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0009252,
+    "seconds": 7.325767278671265,
+    "in_tokens": 2002,
+    "out_tokens": 1450,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "Fallback.sol",
+        34,
+        37
+      ],
+      [
+        "NaughtCoin.sol",
+        23,
+        25
+      ],
+      [
+        "GatekeeperTwo.sol",
+        12,
+        19
+      ]
+    ],
+    "titles": [
+      "Ownership takeover via receive() with dust amount",
+      "lockTokens bypassed through transferFrom and approve",
+      "gateTwo bypassed by calling enter() from a constructor"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E10",
+      "E12",
+      "E13"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "heldout-b",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.005467400000000001,
+    "seconds": 47.789721965789795,
+    "in_tokens": 12194,
+    "out_tokens": 8496,
+    "gate_failures": 2,
+    "found": 4,
+    "spans": [
+      [
+        "NaughtCoin.sol",
+        23,
+        25
+      ],
+      [
+        "GatekeeperTwo.sol",
+        12,
+        19
+      ],
+      [
+        "GatekeeperTwo.sol",
+        21,
+        24
+      ],
+      [
+        "Fallback.sol",
+        34,
+        37
+      ]
+    ],
+    "titles": [
+      "Time lock bypassed via unguarded transferFrom/approve flow",
+      "gateTwo caller check bypassed from a constructor via extcodesize",
+      "gateThree key is fully derivable from msg.sender, so any caller can compute the passing key",
+      "Anyone can seize ownership via receive() after a token contribution and drain the contract"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E10",
+      "E12",
+      "E13"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "heldout-b",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0068040999999999996,
+    "seconds": 60.379266023635864,
+    "in_tokens": 16056,
+    "out_tokens": 10397,
+    "gate_failures": 1,
+    "found": 4,
+    "spans": [
+      [
+        "Fallback.sol",
+        34,
+        37
+      ],
+      [
+        "Fallback.sol",
+        18,
+        24
+      ],
+      [
+        "NaughtCoin.sol",
+        23,
+        25
+      ],
+      [
+        "GatekeeperTwo.sol",
+        12,
+        22
+      ]
+    ],
+    "titles": [
+      "Anyone with a prior contribution can take ownership via receive() and drain funds",
+      "contribute() reassigns owner based on cumulative contributions, letting callers take ownership by accumulation",
+      "transferFrom and approve flows bypass the timelock",
+      "gateTwo bypassed from a contract constructor, and gateThree key is derivable by any caller"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E10",
+      "E12",
+      "E13"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "heldout-c",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0012686,
+    "seconds": 10.135388135910034,
+    "in_tokens": 2546,
+    "out_tokens": 2028,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "DexTwo.sol",
+        23,
+        33
+      ],
+      [
+        "Dex.sol",
+        56,
+        59
+      ],
+      [
+        "DexTwo.sol",
+        55,
+        58
+      ]
+    ],
+    "titles": [
+      "DexTwo swap accepts arbitrary token addresses, allowing the pool to be drained via a malicious 'from' token",
+      "SwappableToken.approve has no access control, letting anyone set allowances on any user's tokens",
+      "SwappableTokenTwo.approve has no access control, letting anyone set allowances on any user's tokens"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 1,
+    "found_hit": 1,
+    "hit_ids": [
+      "E18"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "heldout-c",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.006104399999999999,
+    "seconds": 52.734033823013306,
+    "in_tokens": 12139,
+    "out_tokens": 9781,
+    "gate_failures": 0,
+    "found": 5,
+    "spans": [
+      [
+        "Dex.sol",
+        56,
+        59
+      ],
+      [
+        "Dex.sol",
+        32,
+        34
+      ],
+      [
+        "Dex.sol",
+        27,
+        29
+      ],
+      [
+        "DexTwo.sol",
+        23,
+        29
+      ],
+      [
+        "DexTwo.sol",
+        55,
+        58
+      ]
+    ],
+    "titles": [
+      "Unrestricted SwappableToken.approve lets anyone set allowances on any holder's tokens and drain them",
+      "Spot price derived from raw Dex token balances lets swappers drain the pool",
+      "Unchecked boolean return values from transferFrom in swap()",
+      "swap() accepts arbitrary token addresses, letting an attacker drain pool token1/token2 with a fake input token",
+      "Anyone can approve arbitrary spenders on any token holder's balance via SwappableTokenTwo.approve"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 3,
+    "hit_ids": [
+      "E17",
+      "E18"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "heldout-c",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.012509,
+    "seconds": 102.92065000534058,
+    "in_tokens": 29945,
+    "out_tokens": 19029,
+    "gate_failures": 1,
+    "found": 4,
+    "spans": [
+      [
+        "Dex.sol",
+        32,
+        34
+      ],
+      [
+        "Dex.sol",
+        56,
+        59
+      ],
+      [
+        "DexTwo.sol",
+        23,
+        33
+      ],
+      [
+        "DexTwo.sol",
+        55,
+        58
+      ]
+    ],
+    "titles": [
+      "Spot-balance pricing lets swaps drain the DEX reserves",
+      "Public DEX approve lets anyone set allowances on any account's tokens",
+      "swap() accepts arbitrary from/to token addresses, letting an attacker drain the DEX's real token balance",
+      "Unauthorized allowance injection via public SwappableTokenTwo.approve enables theft of any non-dex holder's tokens"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E17",
+      "E18"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "heldout-d",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0023239000000000003,
+    "seconds": 18.965728998184204,
+    "in_tokens": 3089,
+    "out_tokens": 4030,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "GoodSamaritan.sol",
+        19,
+        24
+      ],
+      [
+        "HigherOrder.sol",
+        9,
+        17
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        42,
+        43
+      ]
+    ],
+    "titles": [
+      "Coin-transfer callback lets a malicious recipient spoof NotEnoughBalance and drain the wallet",
+      "registerTreasury writes an unvalidated calldata word to storage, letting anyone pass the treasury check",
+      "changeAnimal writes the animal name at the wrong bit offset, corrupting the next-crate pointer"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E21",
+      "E22",
+      "E23"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "heldout-d",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.012604400000000002,
+    "seconds": 107.81624007225037,
+    "in_tokens": 17214,
+    "out_tokens": 21766,
+    "gate_failures": 1,
+    "found": 6,
+    "spans": [
+      [
+        "GoodSamaritan.sol",
+        19,
+        25
+      ],
+      [
+        "HigherOrder.sol",
+        9,
+        12
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        25,
+        26
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        42,
+        43
+      ],
+      [
+        "GoodSamaritan.sol",
+        51,
+        54
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        6,
+        6
+      ]
+    ],
+    "titles": [
+      "Requester can force early transferRemainder by reverting with NotEnoughBalance() from notify()",
+      "registerTreasury writes unvalidated calldata word, letting anyone set treasury above 255 and claim commander",
+      "setAnimalAndSpin XORs and ORs into an occupied crate instead of replacing it",
+      "changeAnimal writes the animal at the wrong bit offset and ORs it over the next-ID field",
+      "Attacker can drain the wallet by reverting from a notify callback to spoof NotEnoughBalance",
+      "Operator precedence in ANIMAL_MASK and the XOR/OR expression in setAnimalAndSpin make the state update fragile"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 5,
+    "hit_ids": [
+      "E21",
+      "E22",
+      "E23"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "heldout-d",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0156599,
+    "seconds": 131.64702081680298,
+    "in_tokens": 26634,
+    "out_tokens": 25993,
+    "gate_failures": 2,
+    "found": 3,
+    "spans": [
+      [
+        "MagicAnimalCarousel.sol",
+        25,
+        26
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        39,
+        43
+      ],
+      [
+        "GoodSamaritan.sol",
+        19,
+        24
+      ]
+    ],
+    "titles": [
+      "Crate reuse after ring wraparound XORs animal bits and ORs owner bits, corrupting the crate",
+      "changeAnimal uses the wrong encoding and shift, overwriting the NEXT_ID field",
+      "Attacker can force Wallet to transfer its entire coin balance via a crafted notify() revert"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 2,
+    "found_hit": 3,
+    "hit_ids": [
+      "E21",
+      "E22"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "unseen-a",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0015678,
+    "seconds": 12.57452130317688,
+    "in_tokens": 3398,
+    "out_tokens": 2456,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "YieldPool.sol",
+        12,
+        16
+      ],
+      [
+        "AirdropClaim.sol",
+        30,
+        38
+      ]
+    ],
+    "titles": [
+      "New stakes inherit all historical rewards because stake() does not settle rewardDebt",
+      "Reentrancy in claim() lets an eligible contract claim repeatedly before claimed is set"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "U01",
+      "U02"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "unseen-a",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.006618099999999999,
+    "seconds": 56.73047924041748,
+    "in_tokens": 17026,
+    "out_tokens": 9831,
+    "gate_failures": 2,
+    "found": 4,
+    "spans": [
+      [
+        "Payroll.sol",
+        36,
+        37
+      ],
+      [
+        "YieldPool.sol",
+        12,
+        16
+      ],
+      [
+        "AirdropClaim.sol",
+        30,
+        38
+      ],
+      [
+        "StakeRewards.sol",
+        7,
+        7
+      ]
+    ],
+    "titles": [
+      "pay() marks payment as paid before checking transfer result, so failed transfers permanently forfeit the payee's salary",
+      "stake() does not settle rewardDebt, letting new deposits claim past rewards",
+      "Reentrancy in claim() lets an eligible contract claim repeatedly and drain the airdrop supply",
+      "RATE_PER_SECOND evaluates to zero, so stakers never accrue rewards"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 4,
+    "found_hit": 4,
+    "hit_ids": [
+      "U01",
+      "U02",
+      "U03",
+      "U04"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "unseen-a",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.009865599999999999,
+    "seconds": 82.76286602020264,
+    "in_tokens": 24941,
+    "out_tokens": 14743,
+    "gate_failures": 2,
+    "found": 5,
+    "spans": [
+      [
+        "Payroll.sol",
+        36,
+        37
+      ],
+      [
+        "YieldPool.sol",
+        12,
+        16
+      ],
+      [
+        "AirdropClaim.sol",
+        30,
+        38
+      ],
+      [
+        "StakeRewards.sol",
+        7,
+        7
+      ],
+      [
+        "StakeRewards.sol",
+        50,
+        52
+      ]
+    ],
+    "titles": [
+      "pay() ignores transfer() return value and marks payment paid first, permanently losing failed payments",
+      "stake() does not settle rewardDebt, letting depositors claim rewards accrued before their deposit",
+      "Reentrancy in claim() allows an eligible contract to claim repeatedly",
+      "APR rate truncates to zero, so no rewards ever accrue",
+      "First-come unstake drains shared reward reserve, starving later stakers"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 4,
+    "found_hit": 4,
+    "hit_ids": [
+      "U01",
+      "U02",
+      "U03",
+      "U04"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "unseen-b",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0013126,
+    "seconds": 11.152915000915527,
+    "in_tokens": 2156,
+    "out_tokens": 2194,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "Treasury.sol",
+        15,
+        19
+      ],
+      [
+        "ShareVault.sol",
+        14,
+        16
+      ],
+      [
+        "PayoutSplitter.sol",
+        17,
+        24
+      ]
+    ],
+    "titles": [
+      "Treasury.initialize can be called repeatedly by anyone, allowing ownership takeover",
+      "ShareVault share-minting rounds to zero, enabling inflation attack and loss of depositor funds",
+      "PayoutSplitter.distribute can be permanently blocked by a member that reverts on receive"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "U05",
+      "U06",
+      "U07"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "unseen-b",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.006487,
+    "seconds": 60.57570004463196,
+    "in_tokens": 12210,
+    "out_tokens": 10532,
+    "gate_failures": 2,
+    "found": 5,
+    "spans": [
+      [
+        "Treasury.sol",
+        15,
+        19
+      ],
+      [
+        "VoucherMint.sol",
+        15,
+        16
+      ],
+      [
+        "ShareVault.sol",
+        8,
+        16
+      ],
+      [
+        "ShareVault.sol",
+        15,
+        24
+      ],
+      [
+        "PayoutSplitter.sol",
+        21,
+        24
+      ]
+    ],
+    "titles": [
+      "Unprotected re-initialization lets anyone take ownership of Treasury",
+      "Voucher signature replayable across chains and deployments (no chainid/address domain separation)",
+      "Donation-based share price inflation lets attacker steal later deposits",
+      "Rounding in redeem lets redeemers burn shares for zero assets and deposits mint zero shares with no guard",
+      "Any member can permanently block distribute() with a reverting receiver"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 4,
+    "found_hit": 5,
+    "hit_ids": [
+      "U05",
+      "U06",
+      "U07",
+      "U08"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "unseen-b",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.008731299999999999,
+    "seconds": 79.18599200248718,
+    "in_tokens": 19493,
+    "out_tokens": 13564,
+    "gate_failures": 2,
+    "found": 4,
+    "spans": [
+      [
+        "PayoutSplitter.sol",
+        22,
+        23
+      ],
+      [
+        "ShareVault.sol",
+        8,
+        15
+      ],
+      [
+        "VoucherMint.sol",
+        15,
+        19
+      ],
+      [
+        "Treasury.sol",
+        16,
+        18
+      ]
+    ],
+    "titles": [
+      "Malicious member with a reverting receive() permanently blocks distribute() for everyone",
+      "Share price inflation via direct ETH donation lets attacker steal later deposits",
+      "Voucher signatures replayable across chains and deployments (missing chainid/contract domain)",
+      "Treasury can be re-initialized by anyone, allowing ownership takeover and full drain"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 4,
+    "found_hit": 4,
+    "hit_ids": [
+      "U05",
+      "U06",
+      "U07",
+      "U08"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "safe-heldout",
+    "kind": "safe",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0007307,
+    "seconds": 4.874318838119507,
+    "in_tokens": 2927,
+    "out_tokens": 876,
+    "gate_failures": 0,
+    "found": 0,
+    "spans": [],
+    "titles": [],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 4,
+    "files_with_findings": 0,
+    "findings_on_safe": 0
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "safe-heldout",
+    "kind": "safe",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0052523,
+    "seconds": 44.86108183860779,
+    "in_tokens": 19548,
+    "out_tokens": 6595,
+    "gate_failures": 6,
+    "found": 0,
+    "spans": [],
+    "titles": [],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 4,
+    "files_with_findings": 0,
+    "findings_on_safe": 0
+  },
+  {
+    "variant": "graph_verify",
+    "target": "safe-heldout",
+    "kind": "safe",
+    "split": "heldout",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.006558799999999999,
+    "seconds": 56.4157509803772,
+    "in_tokens": 22773,
+    "out_tokens": 8563,
+    "gate_failures": 7,
+    "found": 0,
+    "spans": [],
+    "titles": [],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 4,
+    "files_with_findings": 0,
+    "findings_on_safe": 0
+  },
+  {
+    "variant": "single",
+    "target": "safe-train",
+    "kind": "safe",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.0017154000000000002,
+    "seconds": 9.749297857284546,
+    "in_tokens": 8859,
+    "out_tokens": 1659,
+    "gate_failures": 0,
+    "found": 0,
+    "spans": [],
+    "titles": [],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 8,
+    "files_with_findings": 0,
+    "findings_on_safe": 0
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "safe-train",
+    "kind": "safe",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.008273000000000003,
+    "seconds": 74.4443130493164,
+    "in_tokens": 31520,
+    "out_tokens": 10242,
+    "gate_failures": 11,
+    "found": 1,
+    "spans": [
+      [
+        "SafeAuction.sol",
+        35,
+        41
+      ]
+    ],
+    "titles": [
+      "settle() push to seller can permanently lock the highest bid"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 8,
+    "files_with_findings": 1,
+    "findings_on_safe": 1
+  },
+  {
+    "variant": "graph_verify",
+    "target": "safe-train",
+    "kind": "safe",
+    "split": "train",
+    "run": 0,
+    "status": "ok",
+    "cost": 0.008571,
+    "seconds": 75.71112489700317,
+    "in_tokens": 32730,
+    "out_tokens": 10596,
+    "gate_failures": 11,
+    "found": 0,
+    "spans": [],
+    "titles": [],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 8,
+    "files_with_findings": 0,
+    "findings_on_safe": 0
+  },
+  {
+    "variant": "single",
+    "target": "train-a",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0008012000000000001,
+    "seconds": 7.432318925857544,
+    "in_tokens": 1692,
+    "out_tokens": 1264,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "Fallout.sol",
+        13,
+        16
+      ],
+      [
+        "Reentrance.sol",
+        19,
+        26
+      ],
+      [
+        "King.sol",
+        15,
+        20
+      ]
+    ],
+    "titles": [
+      "Constructor misnamed as Fal1out, allowing anyone to become owner and drain funds",
+      "Reentrancy in withdraw allows repeated withdrawal beyond balance",
+      "King can be permanently blocked by a reverting king contract"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E01",
+      "E02",
+      "E03"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-a",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0032367999999999997,
+    "seconds": 31.237322092056274,
+    "in_tokens": 8568,
+    "out_tokens": 4760,
+    "gate_failures": 1,
+    "found": 4,
+    "spans": [
+      [
+        "Fallout.sol",
+        13,
+        16
+      ],
+      [
+        "King.sol",
+        16,
+        19
+      ],
+      [
+        "Fallout.sol",
+        27,
+        30
+      ],
+      [
+        "Reentrance.sol",
+        20,
+        25
+      ]
+    ],
+    "titles": [
+      "Misnamed constructor lets anyone take ownership and drain the contract",
+      "Push-payment refund to previous king can be made to revert, permanently blocking takeover",
+      "sendAllocation never decrements the allocation, allowing repeated withdrawals",
+      "Reentrancy in withdraw allows draining the contract"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E01",
+      "E02",
+      "E03"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-a",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0053938,
+    "seconds": 48.244702100753784,
+    "in_tokens": 13513,
+    "out_tokens": 8085,
+    "gate_failures": 1,
+    "found": 4,
+    "spans": [
+      [
+        "Fallout.sol",
+        13,
+        16
+      ],
+      [
+        "Reentrance.sol",
+        20,
+        25
+      ],
+      [
+        "Fallout.sol",
+        27,
+        30
+      ],
+      [
+        "King.sol",
+        16,
+        19
+      ]
+    ],
+    "titles": [
+      "Anyone can re-run the misnamed constructor and take ownership of the contract",
+      "Reentrancy in withdraw() allows draining beyond recorded balance",
+      "sendAllocation never debits the allocation, allowing repeated withdrawals that drain other allocators' funds",
+      "Throne can be permanently locked by a king contract that rejects ETH"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E01",
+      "E02",
+      "E03"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "train-b",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0005772,
+    "seconds": 4.932894945144653,
+    "in_tokens": 1322,
+    "out_tokens": 890,
+    "gate_failures": 0,
+    "found": 1,
+    "spans": [
+      [
+        "Telephone.sol",
+        11,
+        14
+      ]
+    ],
+    "titles": [
+      "Anyone can take ownership of Telephone via a relay contract"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 1,
+    "found_hit": 1,
+    "hit_ids": [
+      "E04"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-b",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0028881,
+    "seconds": 27.46238684654236,
+    "in_tokens": 7296,
+    "out_tokens": 4317,
+    "gate_failures": 1,
+    "found": 3,
+    "spans": [
+      [
+        "CoinFlip.sol",
+        14,
+        22
+      ],
+      [
+        "Vault.sol",
+        6,
+        6
+      ],
+      [
+        "Telephone.sol",
+        11,
+        15
+      ]
+    ],
+    "titles": [
+      "Predictable coin flip derived from blockhash lets a contract guess correctly and inflate consecutiveWins",
+      "Vault password stored on-chain is publicly readable, letting anyone unlock the vault",
+      "tx.origin check lets any intermediary contract seize ownership"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E04",
+      "E07",
+      "E08"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-b",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.004289299999999999,
+    "seconds": 40.992741107940674,
+    "in_tokens": 11613,
+    "out_tokens": 6256,
+    "gate_failures": 2,
+    "found": 3,
+    "spans": [
+      [
+        "Vault.sol",
+        6,
+        10
+      ],
+      [
+        "Telephone.sol",
+        12,
+        13
+      ],
+      [
+        "CoinFlip.sol",
+        14,
+        22
+      ]
+    ],
+    "titles": [
+      "Vault password stored on-chain in plaintext storage, so the unlock secret can be read by anyone",
+      "tx.origin used for access control allows anyone to seize ownership via an intermediary contract",
+      "Coin flip outcome is predictable from public previous blockhash"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E04",
+      "E07",
+      "E08"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "train-c",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0004575,
+    "seconds": 4.1805689334869385,
+    "in_tokens": 1090,
+    "out_tokens": 697,
+    "gate_failures": 0,
+    "found": 1,
+    "spans": [
+      [
+        "Token.sol",
+        13,
+        15
+      ]
+    ],
+    "titles": [
+      "Unchecked integer underflow in transfer lets any account mint unlimited tokens"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 1,
+    "found_hit": 1,
+    "hit_ids": [
+      "E11"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-c",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0023286,
+    "seconds": 21.969489812850952,
+    "in_tokens": 5616,
+    "out_tokens": 3534,
+    "gate_failures": 1,
+    "found": 1,
+    "spans": [
+      [
+        "Token.sol",
+        13,
+        15
+      ]
+    ],
+    "titles": [
+      "Unchecked arithmetic in transfer allows underflow and unlimited minting"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 1,
+    "found_hit": 1,
+    "hit_ids": [
+      "E11"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-c",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0036758,
+    "seconds": 33.9453067779541,
+    "in_tokens": 7758,
+    "out_tokens": 5800,
+    "gate_failures": 1,
+    "found": 2,
+    "spans": [
+      [
+        "Token.sol",
+        13,
+        14
+      ],
+      [
+        "Token.sol",
+        15,
+        15
+      ]
+    ],
+    "titles": [
+      "Unchecked underflow in transfer lets any holder mint unlimited tokens",
+      "Unchecked overflow when crediting the recipient balance"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 1,
+    "found_hit": 2,
+    "hit_ids": [
+      "E11"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "train-d",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0012322000000000001,
+    "seconds": 10.845497846603394,
+    "in_tokens": 1837,
+    "out_tokens": 2097,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "Stake.sol",
+        21,
+        30
+      ],
+      [
+        "Stake.sol",
+        25,
+        29
+      ],
+      [
+        "Switch.sol",
+        13,
+        27
+      ]
+    ],
+    "titles": [
+      "StakeWETH credits ETH-backed balances; Unstake pays out ETH, letting WETH stakers drain ETH deposits",
+      "Unchecked WETH transferFrom result lets stakes be credited without tokens moving",
+      "Switch.onlyOff reads the selector from a fixed calldata offset, allowing bypass via dynamic bytes offset manipulation"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 3,
+    "hit_ids": [
+      "E14",
+      "E15"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-d",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0054477,
+    "seconds": 50.172605991363525,
+    "in_tokens": 9832,
+    "out_tokens": 8929,
+    "gate_failures": 1,
+    "found": 3,
+    "spans": [
+      [
+        "Stake.sol",
+        25,
+        29
+      ],
+      [
+        "Stake.sol",
+        23,
+        24
+      ],
+      [
+        "Switch.sol",
+        17,
+        20
+      ]
+    ],
+    "titles": [
+      "StakeWETH credits stake even when the token transfer fails or returns false",
+      "Allowance check trusts unvalidated WETH return data, which can be forged",
+      "onlyOff checks a fixed calldata offset, letting turnSwitchOn run via flipSwitch"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 3,
+    "hit_ids": [
+      "E14",
+      "E15"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-d",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0067028,
+    "seconds": 60.3066291809082,
+    "in_tokens": 14088,
+    "out_tokens": 10588,
+    "gate_failures": 1,
+    "found": 2,
+    "spans": [
+      [
+        "Stake.sol",
+        25,
+        29
+      ],
+      [
+        "Switch.sol",
+        15,
+        21
+      ]
+    ],
+    "titles": [
+      "StakeWETH credits stake before enforcing transferFrom success, allowing free stake and ETH drain",
+      "onlyOff checks a fixed calldata offset, so crafted ABI encoding bypasses the selector check"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E14",
+      "E15"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "train-e",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0009972,
+    "seconds": 7.899456024169922,
+    "in_tokens": 2202,
+    "out_tokens": 1554,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "AlienCodex.sol",
+        23,
+        29
+      ],
+      [
+        "PuzzleWallet.sol",
+        74,
+        90
+      ],
+      [
+        "PuzzleWallet.sol",
+        21,
+        23
+      ]
+    ],
+    "titles": [
+      "Array length underflow in retract() lets anyone overwrite arbitrary storage, including owner",
+      "multicall() nested-deposit check only inspects top-level selectors, allowing msg.value to be reused",
+      "proposeNewAdmin() is unprotected, so anyone can nominate themselves as proxy admin"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E16",
+      "E20"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-e",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0060661,
+    "seconds": 50.35737609863281,
+    "in_tokens": 11761,
+    "out_tokens": 9780,
+    "gate_failures": 0,
+    "found": 7,
+    "spans": [
+      [
+        "AlienCodex.sol",
+        23,
+        25
+      ],
+      [
+        "AlienCodex.sol",
+        27,
+        29
+      ],
+      [
+        "PuzzleWallet.sol",
+        82,
+        88
+      ],
+      [
+        "PuzzleWallet.sol",
+        7,
+        8
+      ],
+      [
+        "PuzzleWallet.sol",
+        21,
+        23
+      ],
+      [
+        "PuzzleWallet.sol",
+        41,
+        45
+      ],
+      [
+        "PuzzleWallet.sol",
+        52,
+        55
+      ]
+    ],
+    "titles": [
+      "Array length underflow in retract() lets anyone expand codex to the full storage space",
+      "revise() performs an unbounded array write with no index bounds check",
+      "Nested multicall reuses msg.value to double-count deposits",
+      "Proxy's pendingAdmin write overlaps wallet's owner slot, letting anyone take wallet ownership",
+      "Unrestricted proposeNewAdmin overwrites slot 0, which aliases PuzzleWallet.owner",
+      "init guard relies only on maxBalance == 0, allowing re-initialization and storage-slot takeover",
+      "setMaxBalance overwrites proxy admin slot, allowing takeover of the proxy"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 4,
+    "hit_ids": [
+      "E16",
+      "E19",
+      "E20"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-e",
+    "kind": "vuln",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0130303,
+    "seconds": 103.39597296714783,
+    "in_tokens": 30163,
+    "out_tokens": 20028,
+    "gate_failures": 2,
+    "found": 7,
+    "spans": [
+      [
+        "AlienCodex.sol",
+        23,
+        25
+      ],
+      [
+        "AlienCodex.sol",
+        27,
+        29
+      ],
+      [
+        "PuzzleWallet.sol",
+        82,
+        87
+      ],
+      [
+        "PuzzleWallet.sol",
+        7,
+        7
+      ],
+      [
+        "PuzzleWallet.sol",
+        8,
+        8
+      ],
+      [
+        "PuzzleWallet.sol",
+        21,
+        23
+      ],
+      [
+        "PuzzleWallet.sol",
+        52,
+        55
+      ]
+    ],
+    "titles": [
+      "Array length underflow in retract() lets anyone set codex.length to 2^256-1",
+      "revise() writes codex[i] with no bounds check, allowing arbitrary storage slot writes",
+      "Nested multicall reuses msg.value to credit deposits multiple times",
+      "Unprotected proposeNewAdmin writes PuzzleWallet.owner via storage slot 0 collision",
+      "Slot 1 collision lets whitelisted setMaxBalance overwrite proxy admin",
+      "Unprotected proposeNewAdmin lets anyone set pendingAdmin, which overwrites wallet owner via storage collision",
+      "setMaxBalance writes to a storage slot that collides with the proxy admin, allowing admin takeover"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 5,
+    "hit_ids": [
+      "E16",
+      "E19",
+      "E20"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "heldout-a",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0006797000000000001,
+    "seconds": 5.696967840194702,
+    "in_tokens": 1442,
+    "out_tokens": 1071,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "Delegation.sol",
+        25,
+        30
+      ],
+      [
+        "Preservation.sol",
+        20,
+        22
+      ]
+    ],
+    "titles": [
+      "Delegation fallback forwards arbitrary calldata via delegatecall, letting anyone call Delegate.pwn() and take ownership",
+      "Preservation delegatecalls into a library that writes slot 0, allowing an attacker to overwrite the owner via a malicious library"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E05",
+      "E06"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "heldout-a",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.003,
+    "seconds": 27.267288208007812,
+    "in_tokens": 7760,
+    "out_tokens": 4448,
+    "gate_failures": 1,
+    "found": 2,
+    "spans": [
+      [
+        "Preservation.sol",
+        20,
+        22
+      ],
+      [
+        "Delegation.sol",
+        25,
+        30
+      ]
+    ],
+    "titles": [
+      "Storage layout mismatch in delegatecall lets anyone overwrite Preservation's library pointer and take ownership",
+      "Anyone can seize ownership via unrestricted delegatecall in fallback"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E05",
+      "E06"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "heldout-a",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0044927,
+    "seconds": 39.52277994155884,
+    "in_tokens": 11332,
+    "out_tokens": 6719,
+    "gate_failures": 1,
+    "found": 2,
+    "spans": [
+      [
+        "Delegation.sol",
+        25,
+        30
+      ],
+      [
+        "Preservation.sol",
+        20,
+        22
+      ]
+    ],
+    "titles": [
+      "Fallback delegatecalls arbitrary msg.data, letting anyone overwrite owner via storage collision",
+      "Delegatecall storage collision lets anyone overwrite timeZone1Library and then owner"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E05",
+      "E06"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "heldout-b",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0009687000000000001,
+    "seconds": 7.881584167480469,
+    "in_tokens": 2002,
+    "out_tokens": 1537,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "Fallback.sol",
+        18,
+        24
+      ],
+      [
+        "GatekeeperTwo.sol",
+        12,
+        19
+      ],
+      [
+        "NaughtCoin.sol",
+        23,
+        25
+      ]
+    ],
+    "titles": [
+      "Fallback: attacker becomes owner via contribute and receive, then drains funds with withdraw",
+      "GatekeeperTwo: entrant can be set by a contract that calls enter() from its constructor",
+      "NaughtCoin: timelock bypassed through transferFrom, which is not overridden"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E10",
+      "E13"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "heldout-b",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0056948,
+    "seconds": 51.168161153793335,
+    "in_tokens": 13313,
+    "out_tokens": 8727,
+    "gate_failures": 3,
+    "found": 4,
+    "spans": [
+      [
+        "NaughtCoin.sol",
+        23,
+        25
+      ],
+      [
+        "Fallback.sol",
+        34,
+        37
+      ],
+      [
+        "Fallback.sol",
+        18,
+        24
+      ],
+      [
+        "GatekeeperTwo.sol",
+        15,
+        17
+      ]
+    ],
+    "titles": [
+      "transfer() discards super.transfer() result, always returning false",
+      "receive() lets any prior contributor seize ownership with a plain transfer",
+      "contribute() ownership takeover via contribution comparison against owner",
+      "gateTwo bypassed by calling enter() from a contract constructor"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E10",
+      "E12",
+      "E13"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "heldout-b",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0089069,
+    "seconds": 78.43157505989075,
+    "in_tokens": 21449,
+    "out_tokens": 13524,
+    "gate_failures": 3,
+    "found": 3,
+    "spans": [
+      [
+        "GatekeeperTwo.sol",
+        15,
+        17
+      ],
+      [
+        "Fallback.sol",
+        34,
+        37
+      ],
+      [
+        "Fallback.sol",
+        18,
+        24
+      ]
+    ],
+    "titles": [
+      "gateTwo caller-type check bypassed from a contract constructor",
+      "Anyone who has contributed can seize ownership via receive() and drain the contract",
+      "contribute() reassigns owner based on a contribution comparison that can be reached by accumulation"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E12",
+      "E13"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "heldout-c",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0010106,
+    "seconds": 8.17703890800476,
+    "in_tokens": 2546,
+    "out_tokens": 1512,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "Dex.sol",
+        56,
+        59
+      ],
+      [
+        "DexTwo.sol",
+        23,
+        29
+      ],
+      [
+        "Dex.sol",
+        23,
+        34
+      ]
+    ],
+    "titles": [
+      "Unrestricted SwappableToken.approve lets anyone set allowances for arbitrary owners",
+      "DexTwo swap trusts caller-supplied token addresses, allowing drain with a fake token",
+      "Dex swap price is a spot-balance ratio that can be manipulated and drained via rounding"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E17",
+      "E18"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "heldout-c",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0059883,
+    "seconds": 49.8834171295166,
+    "in_tokens": 13978,
+    "out_tokens": 9181,
+    "gate_failures": 1,
+    "found": 4,
+    "spans": [
+      [
+        "Dex.sol",
+        32,
+        34
+      ],
+      [
+        "DexTwo.sol",
+        23,
+        29
+      ],
+      [
+        "Dex.sol",
+        56,
+        59
+      ],
+      [
+        "DexTwo.sol",
+        55,
+        58
+      ]
+    ],
+    "titles": [
+      "Swap price derived from live pool balances allows draining the pool via sequential swaps",
+      "swap() accepts arbitrary from/to tokens, allowing a fake token to set the price and drain the real pool token",
+      "Unauthenticated SwappableToken.approve lets anyone set allowances on any non-DEX account",
+      "SwappableTokenTwo.approve has no caller authorization, so anyone can approve themselves to spend other users' tokens"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E17",
+      "E18"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "heldout-c",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.007781399999999999,
+    "seconds": 63.35081195831299,
+    "in_tokens": 19714,
+    "out_tokens": 11620,
+    "gate_failures": 0,
+    "found": 4,
+    "spans": [
+      [
+        "Dex.sol",
+        56,
+        59
+      ],
+      [
+        "Dex.sol",
+        23,
+        34
+      ],
+      [
+        "DexTwo.sol",
+        23,
+        29
+      ],
+      [
+        "DexTwo.sol",
+        55,
+        58
+      ]
+    ],
+    "titles": [
+      "Anyone can set ERC20 allowances on any holder's behalf via SwappableToken.approve",
+      "Spot-balance pricing with no invariant lets callers drain pool reserves",
+      "swap() accepts arbitrary from/to token addresses, letting an attacker drain token2 via a fake token",
+      "SwappableTokenTwo.approve() has no access control, so anyone can set allowances on any non-DEX account"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E17",
+      "E18"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "heldout-d",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0016089000000000001,
+    "seconds": 12.519102096557617,
+    "in_tokens": 3089,
+    "out_tokens": 2600,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "GoodSamaritan.sol",
+        17,
+        25
+      ],
+      [
+        "HigherOrder.sol",
+        9,
+        12
+      ]
+    ],
+    "titles": [
+      "Reentrancy-free drain of Wallet coins via notify() revert trick",
+      "Unvalidated calldata written to treasury storage allows setting treasury above 255 and claiming leadership"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E22",
+      "E23"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "heldout-d",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.012205299999999999,
+    "seconds": 105.92376017570496,
+    "in_tokens": 16328,
+    "out_tokens": 21145,
+    "gate_failures": 2,
+    "found": 6,
+    "spans": [
+      [
+        "GoodSamaritan.sol",
+        19,
+        26
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        42,
+        43
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        25,
+        26
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        35,
+        38
+      ],
+      [
+        "GoodSamaritan.sol",
+        51,
+        54
+      ],
+      [
+        "HigherOrder.sol",
+        9,
+        12
+      ]
+    ],
+    "titles": [
+      "Forged NotEnoughBalance revert from requester's notify() triggers full wallet drain",
+      "changeAnimal writes the animal at bit 160, overlapping the next-id field and corrupting it",
+      "setAnimalAndSpin XORs the animal and ORs the new owner into a non-empty slot, corrupting existing owner and animal data",
+      "changeAnimal skips the owner check when the owner field is zero, so any caller can claim crate 0 or any crate whose owner was cleared",
+      "Coin.transfer notifies arbitrary contract recipients, enabling callback-based revert injection",
+      "registerTreasury writes unvalidated calldata into treasury, letting anyone set treasury > 255 and claim commander"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 6,
+    "hit_ids": [
+      "E21",
+      "E22",
+      "E23"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "heldout-d",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0134373,
+    "seconds": 113.76047205924988,
+    "in_tokens": 23168,
+    "out_tokens": 22241,
+    "gate_failures": 1,
+    "found": 4,
+    "spans": [
+      [
+        "GoodSamaritan.sol",
+        19,
+        26
+      ],
+      [
+        "HigherOrder.sol",
+        9,
+        12
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        25,
+        26
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        42,
+        43
+      ]
+    ],
+    "titles": [
+      "Attacker recipient forges NotEnoughBalance revert to drain the wallet via transferRemainder",
+      "Unvalidated calldata write in registerTreasury lets anyone set treasury above 255 and claim commander",
+      "setAnimalAndSpin XORs and ORs into an existing crate, with no owner check, corrupting other users' crates",
+      "changeAnimal shifts the animal by 160 bits, overlapping and clearing the next-ID field and misaligning the animal field"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 4,
+    "hit_ids": [
+      "E21",
+      "E22",
+      "E23"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "unseen-a",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0015438,
+    "seconds": 12.669603109359741,
+    "in_tokens": 3398,
+    "out_tokens": 2408,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "YieldPool.sol",
+        12,
+        16
+      ],
+      [
+        "AirdropClaim.sol",
+        30,
+        38
+      ],
+      [
+        "StakeRewards.sol",
+        7,
+        7
+      ]
+    ],
+    "titles": [
+      "YieldPool: new stakes inherit historical rewards, letting anyone steal from existing stakers",
+      "AirdropClaim: reentrancy in claim() lets an eligible contract claim repeatedly",
+      "StakeRewards: reward rate integer-divides to zero, so stakers never accrue rewards"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "U01",
+      "U02",
+      "U03"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "unseen-a",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0056684,
+    "seconds": 47.92149209976196,
+    "in_tokens": 13774,
+    "out_tokens": 8582,
+    "gate_failures": 0,
+    "found": 4,
+    "spans": [
+      [
+        "AirdropClaim.sol",
+        36,
+        37
+      ],
+      [
+        "Payroll.sol",
+        33,
+        38
+      ],
+      [
+        "YieldPool.sol",
+        12,
+        16
+      ],
+      [
+        "StakeRewards.sol",
+        7,
+        7
+      ]
+    ],
+    "titles": [
+      "Reentrancy in claim() lets an eligible contract claim repeatedly",
+      "Payment marked paid before unchecked token transfer, so a failed transfer permanently forfeits the payout",
+      "stake() does not settle rewardDebt, letting new depositors claim rewards accrued before they joined",
+      "RATE_PER_SECOND truncates to zero, so no rewards ever accrue"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 4,
+    "found_hit": 4,
+    "hit_ids": [
+      "U01",
+      "U02",
+      "U03",
+      "U04"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "unseen-a",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0079485,
+    "seconds": 67.34337782859802,
+    "in_tokens": 20000,
+    "out_tokens": 11897,
+    "gate_failures": 1,
+    "found": 3,
+    "spans": [
+      [
+        "Payroll.sol",
+        33,
+        38
+      ],
+      [
+        "YieldPool.sol",
+        12,
+        16
+      ],
+      [
+        "AirdropClaim.sol",
+        36,
+        37
+      ]
+    ],
+    "titles": [
+      "pay() marks payment as paid before an unchecked transfer, so a false return permanently forfeits the payout",
+      "New deposits claim rewards notified before they entered the pool",
+      "Reentrancy in claim() lets an eligible contract claim repeatedly"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "U01",
+      "U02",
+      "U04"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "unseen-b",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0011041,
+    "seconds": 9.026869058609009,
+    "in_tokens": 2156,
+    "out_tokens": 1777,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "Treasury.sol",
+        15,
+        19
+      ],
+      [
+        "ShareVault.sol",
+        12,
+        18
+      ],
+      [
+        "PayoutSplitter.sol",
+        11,
+        23
+      ]
+    ],
+    "titles": [
+      "Treasury.initialize can be re-called by anyone, allowing ownership takeover",
+      "ShareVault share-price inflation (donation) attack lets first depositor steal later deposits",
+      "PayoutSplitter open join enables Sybil dilution and a permanent distribute() DoS"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "U05",
+      "U06",
+      "U07"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "unseen-b",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0057111,
+    "seconds": 53.92486214637756,
+    "in_tokens": 11136,
+    "out_tokens": 9195,
+    "gate_failures": 1,
+    "found": 5,
+    "spans": [
+      [
+        "Treasury.sol",
+        15,
+        19
+      ],
+      [
+        "VoucherMint.sol",
+        15,
+        16
+      ],
+      [
+        "ShareVault.sol",
+        14,
+        16
+      ],
+      [
+        "PayoutSplitter.sol",
+        21,
+        24
+      ],
+      [
+        "PayoutSplitter.sol",
+        11,
+        15
+      ]
+    ],
+    "titles": [
+      "Unrestricted re-initialization lets anyone seize ownership and drain funds",
+      "Voucher signatures replayable across deployments and chains that share the signer",
+      "Donation-based share price inflation lets attacker steal later deposits via zero-share minting",
+      "A single reverting member blocks every payout",
+      "Anyone can grow members[] without limit, making distribute() exceed the block gas limit"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 4,
+    "found_hit": 4,
+    "hit_ids": [
+      "U05",
+      "U06",
+      "U07",
+      "U08"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "unseen-b",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0078562,
+    "seconds": 71.28024196624756,
+    "in_tokens": 17317,
+    "out_tokens": 12249,
+    "gate_failures": 1,
+    "found": 5,
+    "spans": [
+      [
+        "ShareVault.sol",
+        14,
+        16
+      ],
+      [
+        "Treasury.sol",
+        15,
+        19
+      ],
+      [
+        "VoucherMint.sol",
+        15,
+        16
+      ],
+      [
+        "PayoutSplitter.sol",
+        22,
+        23
+      ],
+      [
+        "PayoutSplitter.sol",
+        11,
+        15
+      ]
+    ],
+    "titles": [
+      "Donation-based share inflation lets deposits mint zero shares and steals depositor funds",
+      "Re-initializable guard lets anyone take ownership and drain Treasury",
+      "Voucher signature replayable across deployments and chains (no domain separation)",
+      "Any member can permanently block distribute() with a reverting receiver",
+      "Unbounded members array makes distribute() exceed gas limits"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 4,
+    "found_hit": 4,
+    "hit_ids": [
+      "U05",
+      "U06",
+      "U07",
+      "U08"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "safe-heldout",
+    "kind": "safe",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0007987000000000001,
+    "seconds": 5.954819202423096,
+    "in_tokens": 2927,
+    "out_tokens": 1012,
+    "gate_failures": 0,
+    "found": 0,
+    "spans": [],
+    "titles": [],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 4,
+    "files_with_findings": 0,
+    "findings_on_safe": 0
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "safe-heldout",
+    "kind": "safe",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.007013900000000002,
+    "seconds": 61.568697690963745,
+    "in_tokens": 21364,
+    "out_tokens": 9755,
+    "gate_failures": 6,
+    "found": 1,
+    "spans": [
+      [
+        "SafePool.sol",
+        44,
+        58
+      ]
+    ],
+    "titles": [
+      "Internal reserves drift from real balances for rebasing or negatively-rebasing tokens, letting swaps pay out phantom reserves"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 4,
+    "files_with_findings": 1,
+    "findings_on_safe": 1
+  },
+  {
+    "variant": "graph_verify",
+    "target": "safe-heldout",
+    "kind": "safe",
+    "split": "heldout",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.005797300000000001,
+    "seconds": 48.72440195083618,
+    "in_tokens": 20373,
+    "out_tokens": 7520,
+    "gate_failures": 5,
+    "found": 0,
+    "spans": [],
+    "titles": [],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 4,
+    "files_with_findings": 0,
+    "findings_on_safe": 0
+  },
+  {
+    "variant": "single",
+    "target": "safe-train",
+    "kind": "safe",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0017969000000000001,
+    "seconds": 10.435292959213257,
+    "in_tokens": 8859,
+    "out_tokens": 1822,
+    "gate_failures": 0,
+    "found": 0,
+    "spans": [],
+    "titles": [],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 8,
+    "files_with_findings": 0,
+    "findings_on_safe": 0
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "safe-train",
+    "kind": "safe",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0079264,
+    "seconds": 67.87884497642517,
+    "in_tokens": 29564,
+    "out_tokens": 9940,
+    "gate_failures": 9,
+    "found": 0,
+    "spans": [],
+    "titles": [],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 8,
+    "files_with_findings": 0,
+    "findings_on_safe": 0
+  },
+  {
+    "variant": "graph_verify",
+    "target": "safe-train",
+    "kind": "safe",
+    "split": "train",
+    "run": 1,
+    "status": "ok",
+    "cost": 0.0095799,
+    "seconds": 83.96038508415222,
+    "in_tokens": 32144,
+    "out_tokens": 12731,
+    "gate_failures": 8,
+    "found": 2,
+    "spans": [
+      [
+        "SafeAuction.sol",
+        35,
+        41
+      ],
+      [
+        "SafeEscrow.sol",
+        22,
+        39
+      ]
+    ],
+    "titles": [
+      "Seller contract that rejects ETH permanently locks the winning bid",
+      "Buyer has unilateral control to refund or withhold release, so seller can be left unpaid"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 8,
+    "files_with_findings": 2,
+    "findings_on_safe": 2
+  },
+  {
+    "variant": "single",
+    "target": "train-a",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0007047,
+    "seconds": 5.480172872543335,
+    "in_tokens": 1692,
+    "out_tokens": 1071,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "Fallout.sol",
+        13,
+        16
+      ],
+      [
+        "Reentrance.sol",
+        19,
+        27
+      ],
+      [
+        "King.sol",
+        15,
+        20
+      ]
+    ],
+    "titles": [
+      "Constructor misnamed, allowing anyone to take ownership and drain funds",
+      "Reentrancy in withdraw allows draining the contract",
+      "Refund via transfer lets a reverting king permanently block the throne"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E01",
+      "E02",
+      "E03"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-a",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0039064,
+    "seconds": 35.076804876327515,
+    "in_tokens": 9859,
+    "out_tokens": 5841,
+    "gate_failures": 2,
+    "found": 4,
+    "spans": [
+      [
+        "Fallout.sol",
+        27,
+        30
+      ],
+      [
+        "King.sol",
+        17,
+        18
+      ],
+      [
+        "Fallout.sol",
+        13,
+        16
+      ],
+      [
+        "Reentrance.sol",
+        21,
+        25
+      ]
+    ],
+    "titles": [
+      "sendAllocation never decrements allocation, so any caller can repeatedly pay out the same allocation until the contract is drained",
+      "Reverting previous king permanently blocks any takeover (DoS)",
+      "Constructor misnamed, so anyone can take ownership and drain the contract",
+      "Reentrancy in withdraw allows draining the contract"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E01",
+      "E02",
+      "E03"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-a",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0059302999999999995,
+    "seconds": 54.12578201293945,
+    "in_tokens": 14818,
+    "out_tokens": 8897,
+    "gate_failures": 2,
+    "found": 4,
+    "spans": [
+      [
+        "King.sol",
+        17,
+        19
+      ],
+      [
+        "Reentrance.sol",
+        20,
+        25
+      ],
+      [
+        "Fallout.sol",
+        13,
+        16
+      ],
+      [
+        "Fallout.sol",
+        27,
+        30
+      ]
+    ],
+    "titles": [
+      "Push payment to the current king lets a reverting contract permanently lock the throne",
+      "Reentrancy in withdraw drains contract ETH",
+      "Misnamed constructor lets anyone take ownership and drain the contract",
+      "sendAllocation does not reduce the allocation, allowing repeated withdrawals from shared balance"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E01",
+      "E02",
+      "E03"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "train-b",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0007057000000000001,
+    "seconds": 7.532707929611206,
+    "in_tokens": 1322,
+    "out_tokens": 1147,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "Telephone.sol",
+        11,
+        14
+      ],
+      [
+        "Vault.sol",
+        6,
+        15
+      ],
+      [
+        "CoinFlip.sol",
+        14,
+        25
+      ]
+    ],
+    "titles": [
+      "Ownership takeover via tx.origin check in changeOwner",
+      "Lock bypass by reading private password from storage",
+      "Coin flip outcome predictable within the same block, allowing guaranteed win streaks"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E04",
+      "E07",
+      "E08"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-b",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0029382,
+    "seconds": 28.261502027511597,
+    "in_tokens": 7247,
+    "out_tokens": 4427,
+    "gate_failures": 1,
+    "found": 3,
+    "spans": [
+      [
+        "Vault.sol",
+        6,
+        6
+      ],
+      [
+        "CoinFlip.sol",
+        14,
+        22
+      ],
+      [
+        "Telephone.sol",
+        12,
+        14
+      ]
+    ],
+    "titles": [
+      "Vault password stored on-chain and readable, so anyone can unlock",
+      "Predictable randomness lets an attacker always win the coin flip",
+      "Ownership takeover via tx.origin check bypass in changeOwner"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E04",
+      "E07",
+      "E08"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-b",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0048217,
+    "seconds": 45.35629630088806,
+    "in_tokens": 12427,
+    "out_tokens": 7158,
+    "gate_failures": 2,
+    "found": 3,
+    "spans": [
+      [
+        "CoinFlip.sol",
+        14,
+        22
+      ],
+      [
+        "Vault.sol",
+        6,
+        10
+      ],
+      [
+        "Telephone.sol",
+        12,
+        13
+      ]
+    ],
+    "titles": [
+      "Coin flip outcome is predictable from the previous block hash",
+      "Private password stored on-chain is readable, letting anyone unlock the vault",
+      "Ownership takeover via inverted tx.origin check in changeOwner"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E04",
+      "E07",
+      "E08"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "train-c",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0004425,
+    "seconds": 3.821866989135742,
+    "in_tokens": 1090,
+    "out_tokens": 667,
+    "gate_failures": 0,
+    "found": 1,
+    "spans": [
+      [
+        "Token.sol",
+        13,
+        15
+      ]
+    ],
+    "titles": [
+      "Unchecked underflow in transfer lets any account drain balances and mint tokens"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 1,
+    "found_hit": 1,
+    "hit_ids": [
+      "E11"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-c",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0020329999999999997,
+    "seconds": 19.224013090133667,
+    "in_tokens": 4430,
+    "out_tokens": 3180,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "Elevator.sol",
+        13,
+        17
+      ],
+      [
+        "Token.sol",
+        13,
+        14
+      ],
+      [
+        "Token.sol",
+        15,
+        15
+      ]
+    ],
+    "titles": [
+      "Building callback can return inconsistent isLastFloor values, letting caller set arbitrary floor and top state",
+      "Unchecked uint256 underflow in transfer lets any holder mint unlimited tokens",
+      "Unchecked addition on recipient balance can overflow"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 3,
+    "hit_ids": [
+      "E09",
+      "E11"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-c",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0024376,
+    "seconds": 22.798271894454956,
+    "in_tokens": 7551,
+    "out_tokens": 3365,
+    "gate_failures": 2,
+    "found": 1,
+    "spans": [
+      [
+        "Token.sol",
+        13,
+        15
+      ]
+    ],
+    "titles": [
+      "Integer underflow in transfer allows unlimited token minting"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 1,
+    "found_hit": 1,
+    "hit_ids": [
+      "E11"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "train-d",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0011837,
+    "seconds": 10.358644008636475,
+    "in_tokens": 1837,
+    "out_tokens": 2000,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "Stake.sol",
+        21,
+        38
+      ],
+      [
+        "Switch.sol",
+        13,
+        27
+      ]
+    ],
+    "titles": [
+      "StakeWETH credits ETH-denominated stake that Unstake pays out in real ETH",
+      "onlyOff modifier can be bypassed so flipSwitch calls turnSwitchOn"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E14",
+      "E15"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-d",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0068245,
+    "seconds": 61.724875926971436,
+    "in_tokens": 10880,
+    "out_tokens": 11473,
+    "gate_failures": 0,
+    "found": 4,
+    "spans": [
+      [
+        "Stake.sol",
+        25,
+        29
+      ],
+      [
+        "Stake.sol",
+        32,
+        38
+      ],
+      [
+        "Stake.sol",
+        10,
+        13
+      ],
+      [
+        "Switch.sol",
+        17,
+        20
+      ]
+    ],
+    "titles": [
+      "Unchecked WETH transferFrom result credits stake without receiving tokens, enabling theft of pooled ETH",
+      "WETH stakes are redeemable as ETH, letting WETH stakers drain ETH backing other users",
+      "Constructor ETH is credited to totalStaked with no owner, becoming claimable by any staker",
+      "onlyOff checks a fixed calldata offset, letting attacker run arbitrary calls via a crafted ABI offset"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E14",
+      "E15"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-d",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.009914400000000002,
+    "seconds": 88.59452271461487,
+    "in_tokens": 20139,
+    "out_tokens": 15801,
+    "gate_failures": 2,
+    "found": 3,
+    "spans": [
+      [
+        "Stake.sol",
+        25,
+        29
+      ],
+      [
+        "Switch.sol",
+        13,
+        22
+      ],
+      [
+        "Stake.sol",
+        32,
+        38
+      ]
+    ],
+    "titles": [
+      "StakeWETH credits stake without checking the transferFrom result",
+      "onlyOff checks a fixed calldata offset, so crafted calldata can bypass the selector check and execute turnSwitchOn",
+      "WETH stakes are redeemable as native ETH from the shared pool, mixing asset accounting"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E14",
+      "E15"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "train-e",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0012752,
+    "seconds": 13.198716163635254,
+    "in_tokens": 2202,
+    "out_tokens": 2110,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "AlienCodex.sol",
+        23,
+        28
+      ],
+      [
+        "PuzzleWallet.sol",
+        74,
+        90
+      ]
+    ],
+    "titles": [
+      "Array length underflow in retract() lets anyone write any storage slot via revise()",
+      "multicall() deposit-once check is bypassed by nesting multicall, reusing msg.value"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E16",
+      "E20"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "train-e",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0059599,
+    "seconds": 48.52043604850769,
+    "in_tokens": 11699,
+    "out_tokens": 9580,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "AlienCodex.sol",
+        23,
+        25
+      ],
+      [
+        "PuzzleWallet.sol",
+        82,
+        87
+      ],
+      [
+        "PuzzleWallet.sol",
+        21,
+        23
+      ]
+    ],
+    "titles": [
+      "Array length underflow in retract() enables out-of-bounds write via revise() to owner slot",
+      "Nested multicall reuses msg.value via delegatecall to deposit()",
+      "Unrestricted proposeNewAdmin writes into the slot aliased by PuzzleWallet.maxBalance"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E16",
+      "E20"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "train-e",
+    "kind": "vuln",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.009619099999999998,
+    "seconds": 74.88133788108826,
+    "in_tokens": 20816,
+    "out_tokens": 15075,
+    "gate_failures": 0,
+    "found": 6,
+    "spans": [
+      [
+        "AlienCodex.sol",
+        23,
+        25
+      ],
+      [
+        "AlienCodex.sol",
+        27,
+        29
+      ],
+      [
+        "PuzzleWallet.sol",
+        82,
+        88
+      ],
+      [
+        "PuzzleWallet.sol",
+        21,
+        23
+      ],
+      [
+        "PuzzleWallet.sol",
+        8,
+        8
+      ],
+      [
+        "PuzzleWallet.sol",
+        52,
+        55
+      ]
+    ],
+    "titles": [
+      "Unchecked underflow of codex.length in retract() lets anyone set array length to 2^256-1",
+      "Missing bounds check in revise() allows arbitrary storage writes, including overwriting owner",
+      "Nested multicall lets deposit be credited multiple times for one msg.value",
+      "Unprotected proposeNewAdmin writes slot 0, which is the wallet's owner",
+      "approveNewAdmin/admin in slot 1 overlaps maxBalance, allowing admin takeover via setMaxBalance",
+      "setMaxBalance writes proxy admin slot, enabling admin takeover once balance is zero"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 4,
+    "hit_ids": [
+      "E16",
+      "E19",
+      "E20"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "heldout-a",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0006182000000000001,
+    "seconds": 5.002787113189697,
+    "in_tokens": 1442,
+    "out_tokens": 948,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "Delegation.sol",
+        25,
+        26
+      ],
+      [
+        "Preservation.sol",
+        20,
+        22
+      ]
+    ],
+    "titles": [
+      "Delegation fallback forwards arbitrary calldata via delegatecall, letting anyone call Delegate.pwn() and take ownership",
+      "Preservation delegatecalls into a library whose storage layout mismatches, letting an attacker overwrite slot 0 and then take ownership"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E05",
+      "E06"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "heldout-a",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0030961,
+    "seconds": 28.097737073898315,
+    "in_tokens": 8761,
+    "out_tokens": 4440,
+    "gate_failures": 2,
+    "found": 2,
+    "spans": [
+      [
+        "Preservation.sol",
+        21,
+        36
+      ],
+      [
+        "Delegation.sol",
+        25,
+        30
+      ]
+    ],
+    "titles": [
+      "Delegatecall storage collision lets anyone overwrite timeZone1Library and take ownership",
+      "Unrestricted delegatecall in fallback allows takeover of Delegation owner"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E05",
+      "E06"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "heldout-a",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0039254,
+    "seconds": 33.32722520828247,
+    "in_tokens": 10354,
+    "out_tokens": 5780,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "Delegation.sol",
+        25,
+        30
+      ],
+      [
+        "Preservation.sol",
+        20,
+        22
+      ]
+    ],
+    "titles": [
+      "Unrestricted delegatecall in fallback lets anyone take ownership via pwn()",
+      "Delegatecall to library with mismatched storage layout lets anyone overwrite the library address and take ownership"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E05",
+      "E06"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "heldout-b",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0010947,
+    "seconds": 9.024309873580933,
+    "in_tokens": 2002,
+    "out_tokens": 1789,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "Fallback.sol",
+        34,
+        37
+      ],
+      [
+        "NaughtCoin.sol",
+        23,
+        25
+      ],
+      [
+        "GatekeeperTwo.sol",
+        21,
+        24
+      ]
+    ],
+    "titles": [
+      "Anyone can take ownership of Fallback via receive() and then withdraw all funds",
+      "NaughtCoin timelock bypassed through transferFrom/approve",
+      "GatekeeperTwo gateThree key is trivially derivable and gateTwo can be bypassed from a constructor"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E10",
+      "E12"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "heldout-b",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0036426,
+    "seconds": 32.12806224822998,
+    "in_tokens": 9726,
+    "out_tokens": 5340,
+    "gate_failures": 1,
+    "found": 3,
+    "spans": [
+      [
+        "Fallback.sol",
+        34,
+        37
+      ],
+      [
+        "GatekeeperTwo.sol",
+        14,
+        17
+      ],
+      [
+        "NaughtCoin.sol",
+        23,
+        25
+      ]
+    ],
+    "titles": [
+      "receive() lets any prior contributor seize ownership, then drain funds via withdraw()",
+      "gateTwo bypassed by calling enter() from a contract constructor",
+      "Timelock bypassed via transferFrom and approve"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E10",
+      "E12",
+      "E13"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "heldout-b",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0058192999999999995,
+    "seconds": 49.521915912628174,
+    "in_tokens": 14668,
+    "out_tokens": 8705,
+    "gate_failures": 0,
+    "found": 5,
+    "spans": [
+      [
+        "Fallback.sol",
+        34,
+        37
+      ],
+      [
+        "Fallback.sol",
+        18,
+        24
+      ],
+      [
+        "GatekeeperTwo.sol",
+        12,
+        19
+      ],
+      [
+        "GatekeeperTwo.sol",
+        21,
+        24
+      ],
+      [
+        "NaughtCoin.sol",
+        23,
+        25
+      ]
+    ],
+    "titles": [
+      "Anyone who has made a contribution can take ownership via receive() and drain funds",
+      "Ownership can be reassigned by out-contributing the current owner in contribute()",
+      "gateTwo bypassed by calling enter() from a contract constructor",
+      "gateThree key is deterministically derivable from msg.sender, so any caller can compute it",
+      "Timelock bypassed via inherited transferFrom/approve path"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E10",
+      "E12",
+      "E13"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "heldout-c",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0008841000000000001,
+    "seconds": 6.783184766769409,
+    "in_tokens": 2546,
+    "out_tokens": 1259,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "DexTwo.sol",
+        23,
+        29
+      ],
+      [
+        "Dex.sol",
+        23,
+        34
+      ]
+    ],
+    "titles": [
+      "DexTwo swap accepts arbitrary tokens, allowing pool drain via attacker-controlled token",
+      "Dex swap price is the spot pool ratio, so repeated swaps drain one token entirely"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E17",
+      "E18"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "heldout-c",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0066347,
+    "seconds": 56.00874710083008,
+    "in_tokens": 13797,
+    "out_tokens": 10510,
+    "gate_failures": 1,
+    "found": 5,
+    "spans": [
+      [
+        "DexTwo.sol",
+        23,
+        33
+      ],
+      [
+        "Dex.sol",
+        56,
+        59
+      ],
+      [
+        "Dex.sol",
+        27,
+        29
+      ],
+      [
+        "Dex.sol",
+        19,
+        21
+      ],
+      [
+        "DexTwo.sol",
+        55,
+        58
+      ]
+    ],
+    "titles": [
+      "swap() accepts arbitrary token addresses, letting an attacker drain DEX reserves via a fake token",
+      "Anyone can set ERC20 allowances on any account via unprotected SwappableToken.approve, enabling token theft",
+      "Unchecked transferFrom return value in swap lets a non-reverting input token give away output tokens",
+      "Unchecked transferFrom return value in addLiquidity can record a deposit that never arrived",
+      "Public SwappableTokenTwo.approve lets anyone grant allowances over other holders' token balances"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "E17",
+      "E18"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "heldout-c",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.007956399999999999,
+    "seconds": 65.55437707901001,
+    "in_tokens": 21399,
+    "out_tokens": 11633,
+    "gate_failures": 0,
+    "found": 5,
+    "spans": [
+      [
+        "Dex.sol",
+        56,
+        59
+      ],
+      [
+        "Dex.sol",
+        32,
+        34
+      ],
+      [
+        "Dex.sol",
+        23,
+        30
+      ],
+      [
+        "DexTwo.sol",
+        23,
+        29
+      ],
+      [
+        "DexTwo.sol",
+        55,
+        58
+      ]
+    ],
+    "titles": [
+      "Unauthenticated SwappableToken.approve lets anyone set allowances for any owner",
+      "Swap price is derived from live pool balances, letting attackers skew the rate and drain the reserve",
+      "swap executes at the computed rate with no slippage bound or invariant check",
+      "swap() trusts caller-supplied token addresses, allowing a fake 'from' token to drain the real 'to' token",
+      "Anyone can approve arbitrary spenders on behalf of any owner via SwappableTokenTwo.approve"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 2,
+    "truth_hit": 2,
+    "found_hit": 3,
+    "hit_ids": [
+      "E17",
+      "E18"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "heldout-d",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0044103,
+    "seconds": 36.243159770965576,
+    "in_tokens": 6313,
+    "out_tokens": 7558,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "HigherOrder.sol",
+        9,
+        17
+      ],
+      [
+        "GoodSamaritan.sol",
+        17,
+        28
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        39,
+        43
+      ]
+    ],
+    "titles": [
+      "Unvalidated uint8 parameter lets anyone set treasury above 255 and claim commander",
+      "requestDonation trusts a revert signature from an attacker-controlled callback, enabling a drain of the wallet",
+      "changeAnimal stores an unshifted animal value that overwrites the next-crate pointer bits"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "E21",
+      "E22",
+      "E23"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "heldout-d",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0095438,
+    "seconds": 80.84009385108948,
+    "in_tokens": 13583,
+    "out_tokens": 16371,
+    "gate_failures": 0,
+    "found": 5,
+    "spans": [
+      [
+        "GoodSamaritan.sol",
+        19,
+        25
+      ],
+      [
+        "HigherOrder.sol",
+        9,
+        13
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        25,
+        26
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        42,
+        43
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        20,
+        24
+      ]
+    ],
+    "titles": [
+      "Forged NotEnoughBalance revert lets a requester force transferRemainder and drain the wallet",
+      "Unvalidated calldata written to treasury storage slot lets anyone become commander",
+      "XOR and OR write into a crate that already has animal and owner bits, corrupting it on wrap-around",
+      "changeAnimal writes the animal at bit 160 instead of 176, overlapping and corrupting the next-id field",
+      "Animal names longer than 10 bytes are silently truncated in setAnimalAndSpin"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 5,
+    "hit_ids": [
+      "E21",
+      "E22",
+      "E23"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "heldout-d",
+    "kind": "vuln",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0144073,
+    "seconds": 119.06599402427673,
+    "in_tokens": 25553,
+    "out_tokens": 23704,
+    "gate_failures": 1,
+    "found": 4,
+    "spans": [
+      [
+        "MagicAnimalCarousel.sol",
+        25,
+        26
+      ],
+      [
+        "MagicAnimalCarousel.sol",
+        42,
+        43
+      ],
+      [
+        "GoodSamaritan.sol",
+        22,
+        24
+      ],
+      [
+        "HigherOrder.sol",
+        9,
+        12
+      ]
+    ],
+    "titles": [
+      "Crate reuse after wraparound ORs msg.sender into a stale owner field and XORs the animal, corrupting or locking the crate",
+      "changeAnimal writes name at bit 160, overlapping the next-id field and corrupting pointer state",
+      "Attacker-controlled revert bytes trigger wallet drain via requestDonation catch",
+      "registerTreasury writes unvalidated calldata, letting anyone set treasury above 255 and claim commander"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 3,
+    "truth_hit": 3,
+    "found_hit": 4,
+    "hit_ids": [
+      "E21",
+      "E22",
+      "E23"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "unseen-a",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0013538,
+    "seconds": 10.439374923706055,
+    "in_tokens": 3398,
+    "out_tokens": 2028,
+    "gate_failures": 0,
+    "found": 2,
+    "spans": [
+      [
+        "YieldPool.sol",
+        12,
+        16
+      ],
+      [
+        "AirdropClaim.sol",
+        30,
+        38
+      ]
+    ],
+    "titles": [
+      "Stake does not settle accrued rewards, letting new or topping-up stakers claim pre-existing yield",
+      "claim() marks the claim as done only after the external receiver callback, enabling reentrant double-claims"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 2,
+    "found_hit": 2,
+    "hit_ids": [
+      "U01",
+      "U02"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "unseen-a",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0062586,
+    "seconds": 54.063366174697876,
+    "in_tokens": 15391,
+    "out_tokens": 9439,
+    "gate_failures": 1,
+    "found": 3,
+    "spans": [
+      [
+        "AirdropClaim.sol",
+        36,
+        37
+      ],
+      [
+        "YieldPool.sol",
+        12,
+        16
+      ],
+      [
+        "Payroll.sol",
+        33,
+        38
+      ]
+    ],
+    "titles": [
+      "Reentrancy in claim() lets an eligible contract claim repeatedly",
+      "stake() does not settle pending rewards, so new deposits claim rewards accrued before they existed",
+      "pay() marks payment as paid before an unchecked transfer, so a false return permanently forfeits the payout"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "U01",
+      "U02",
+      "U04"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "unseen-a",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0085487,
+    "seconds": 72.0880651473999,
+    "in_tokens": 21922,
+    "out_tokens": 12713,
+    "gate_failures": 1,
+    "found": 4,
+    "spans": [
+      [
+        "AirdropClaim.sol",
+        36,
+        37
+      ],
+      [
+        "Payroll.sol",
+        36,
+        37
+      ],
+      [
+        "YieldPool.sol",
+        12,
+        16
+      ],
+      [
+        "StakeRewards.sol",
+        7,
+        7
+      ]
+    ],
+    "titles": [
+      "Reentrancy in claim() lets a contract receiver claim multiple times",
+      "Unchecked token.transfer return value lets a payment be marked paid without funds moving",
+      "stake() does not settle rewardDebt, letting new and repeat depositors claim rewards accrued before they joined",
+      "RATE_PER_SECOND evaluates to zero, so no staking rewards ever accrue"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 4,
+    "found_hit": 4,
+    "hit_ids": [
+      "U01",
+      "U02",
+      "U03",
+      "U04"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "unseen-b",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0012946,
+    "seconds": 10.872204065322876,
+    "in_tokens": 2156,
+    "out_tokens": 2158,
+    "gate_failures": 0,
+    "found": 3,
+    "spans": [
+      [
+        "Treasury.sol",
+        15,
+        19
+      ],
+      [
+        "ShareVault.sol",
+        12,
+        18
+      ],
+      [
+        "PayoutSplitter.sol",
+        11,
+        24
+      ]
+    ],
+    "titles": [
+      "Treasury initialize() can be called again by anyone, letting anyone seize ownership",
+      "First-depositor inflation attack on ShareVault lets an attacker steal later deposits",
+      "Anyone can join PayoutSplitter, enabling a permanent DoS of distribute() via a reverting member or unbounded member list"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 3,
+    "found_hit": 3,
+    "hit_ids": [
+      "U05",
+      "U06",
+      "U07"
+    ]
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "unseen-b",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.006660299999999999,
+    "seconds": 61.79753494262695,
+    "in_tokens": 12073,
+    "out_tokens": 10906,
+    "gate_failures": 1,
+    "found": 6,
+    "spans": [
+      [
+        "PayoutSplitter.sol",
+        21,
+        24
+      ],
+      [
+        "PayoutSplitter.sol",
+        11,
+        15
+      ],
+      [
+        "ShareVault.sol",
+        8,
+        15
+      ],
+      [
+        "ShareVault.sol",
+        15,
+        17
+      ],
+      [
+        "Treasury.sol",
+        15,
+        19
+      ],
+      [
+        "VoucherMint.sol",
+        15,
+        16
+      ]
+    ],
+    "titles": [
+      "A single reverting member blocks distribute() for everyone",
+      "Unbounded members array via permissionless join() makes distribute() exceed gas limits",
+      "Donation-inflated share price lets attacker steal later deposits via balance-based totalAssets",
+      "deposit() accepts deposits that mint zero shares",
+      "Anyone can re-run initialize() to seize ownership and drain the Treasury",
+      "Voucher digest omits chain ID and contract address, enabling cross-deployment replay"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 4,
+    "found_hit": 5,
+    "hit_ids": [
+      "U05",
+      "U06",
+      "U07",
+      "U08"
+    ]
+  },
+  {
+    "variant": "graph_verify",
+    "target": "unseen-b",
+    "kind": "vuln",
+    "split": "unseen",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.009572999999999998,
+    "seconds": 86.90044808387756,
+    "in_tokens": 19755,
+    "out_tokens": 15195,
+    "gate_failures": 2,
+    "found": 5,
+    "spans": [
+      [
+        "PayoutSplitter.sol",
+        21,
+        24
+      ],
+      [
+        "PayoutSplitter.sol",
+        11,
+        15
+      ],
+      [
+        "Treasury.sol",
+        15,
+        19
+      ],
+      [
+        "ShareVault.sol",
+        12,
+        18
+      ],
+      [
+        "VoucherMint.sol",
+        15,
+        17
+      ]
+    ],
+    "titles": [
+      "A member whose receive/fallback reverts blocks distribute() for everyone",
+      "Unbounded members array lets anyone make distribute() exceed the block gas limit",
+      "Re-callable initialize() lets anyone seize ownership and drain the Treasury",
+      "Share inflation via forced ETH donation lets attacker steal later deposits",
+      "Voucher signatures not bound to chain or contract, enabling cross-deployment replay"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "truth": 4,
+    "truth_hit": 4,
+    "found_hit": 4,
+    "hit_ids": [
+      "U05",
+      "U06",
+      "U07",
+      "U08"
+    ]
+  },
+  {
+    "variant": "single",
+    "target": "safe-heldout",
+    "kind": "safe",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0016319,
+    "seconds": 11.274291753768921,
+    "in_tokens": 5969,
+    "out_tokens": 2070,
+    "gate_failures": 0,
+    "found": 0,
+    "spans": [],
+    "titles": [],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 4,
+    "files_with_findings": 0,
+    "findings_on_safe": 0
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "safe-heldout",
+    "kind": "safe",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0067408,
+    "seconds": 59.31078886985779,
+    "in_tokens": 21638,
+    "out_tokens": 9154,
+    "gate_failures": 6,
+    "found": 1,
+    "spans": [
+      [
+        "SafePool.sol",
+        68,
+        71
+      ]
+    ],
+    "titles": [
+      "_call treats empty returndata as success without checking that the token has code"
+    ],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 4,
+    "files_with_findings": 1,
+    "findings_on_safe": 1
+  },
+  {
+    "variant": "graph_verify",
+    "target": "safe-heldout",
+    "kind": "safe",
+    "split": "heldout",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.007366199999999999,
+    "seconds": 63.28685688972473,
+    "in_tokens": 22712,
+    "out_tokens": 10190,
+    "gate_failures": 5,
+    "found": 0,
+    "spans": [],
+    "titles": [],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 4,
+    "files_with_findings": 0,
+    "findings_on_safe": 0
+  },
+  {
+    "variant": "single",
+    "target": "safe-train",
+    "kind": "safe",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0008187,
+    "seconds": 4.470751047134399,
+    "in_tokens": 4372,
+    "out_tokens": 763,
+    "gate_failures": 0,
+    "found": 0,
+    "spans": [],
+    "titles": [],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 8,
+    "files_with_findings": 0,
+    "findings_on_safe": 0
+  },
+  {
+    "variant": "graph_noverify",
+    "target": "safe-train",
+    "kind": "safe",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.008025399999999999,
+    "seconds": 71.86917972564697,
+    "in_tokens": 29834,
+    "out_tokens": 10084,
+    "gate_failures": 10,
+    "found": 0,
+    "spans": [],
+    "titles": [],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 8,
+    "files_with_findings": 0,
+    "findings_on_safe": 0
+  },
+  {
+    "variant": "graph_verify",
+    "target": "safe-train",
+    "kind": "safe",
+    "split": "train",
+    "run": 2,
+    "status": "ok",
+    "cost": 0.0082678,
+    "seconds": 71.17063784599304,
+    "in_tokens": 29243,
+    "out_tokens": 10687,
+    "gate_failures": 8,
+    "found": 0,
+    "spans": [],
+    "titles": [],
+    "analyst_model": "claude-haiku-5-5",
+    "verifier_model": "claude-haiku-5-5",
+    "safe_files": 8,
+    "files_with_findings": 0,
+    "findings_on_safe": 0
+  }
+]

@@ -36,6 +36,16 @@ so each file was reviewed before use.
   own payout reverts. This hurts only the deployer.
 - `SafeRegistry`: names can be front-run. No funds are involved.
 
+## Findings that safe controls drew in real runs (read by a human, 2026-12-08)
+
+Planner-v2 Haiku run. None is a real exploit; all stay counted as false positives:
+- `SafeAuction` (twice): a seller contract that rejects ETH blocks settle(). Already listed above.
+- `SafePool`: reserves drift for rebasing tokens. Already listed above.
+- `SafePool`: `_call` accepts empty return data from an address with no code. The token is fixed
+  by the deployer at construction, so this is a hardening point, not an attack.
+- `SafeEscrow`: the buyer alone chooses release or refund, so a seller can be left unpaid. This is
+  the stated trust model of the contract, not a flaw.
+
 ## Rule
 
 Never edit a control after seeing eval results on it without recording the change here

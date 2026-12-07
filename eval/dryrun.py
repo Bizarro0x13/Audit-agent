@@ -42,7 +42,7 @@ class DryRunClient:
         self.calls += 1
         user = messages[0]["content"]
         if "You plan a code review" in system:
-            files = re.findall(r"^(\S+\.sol) \(\d+ chars\)$", user, re.MULTILINE)
+            files = re.findall(r"<file path='([^']+)' chars=\d+>", user)
             text = json.dumps([{"file": f, "bug_class": "logic errors"} for f in files[:8]])
         elif "skeptical reviewer" in system:
             text = json.dumps({"verdict": "verified", "note": "dry run"})
