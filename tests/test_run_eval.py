@@ -265,3 +265,53 @@ def test_report_header_names_the_models():
     note = ev.models_note([{"analyst_model": "m1", "verifier_model": "m2"}])
     assert "m1" in note and "m2" in note
     assert ev.models_note([{}]) == ""
+
+
+def test_parallel_workers_give_the_same_rows_in_the_same_order(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "eval"))
+    from dryrun import DryRunClient
+
+    ts = ev.build_targets(TRUTH, MANIFEST, "heldout", None)
+    kw = {"dry_run": True, "client_factory": lambda: DryRunClient({}, set()), "log": lambda *_: None}
+
+    def key(rows):
+        return [(r["variant"], r["target"], r["run"], r["found"], r["status"]) for r in rows]
+
+    serial = ev.run_all(ts, ["single", "graph_noverify"], 2, workers=1, **kw)
+    parallel = ev.run_all(ts, ["single", "graph_noverify"], 2, workers=4, **kw)
+    assert key(serial) == key(parallel) and len(parallel) == 16
+
+
+def test_parallel_sink_has_one_intact_json_line_per_row(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "eval"))
+    from dryrun import DryRunClient
+
+    ts = ev.build_targets(TRUTH, MANIFEST, "all", None)
+    sink = tmp_path / "rows.jsonl"
+    rows = ev.run_all(ts, ["single", "graph_noverify"], 1, dry_run=True, workers=6, sink=sink,
+                      client_factory=lambda: DryRunClient({}, set()), log=lambda *_: None)
+    lines = sink.read_text().splitlines()
+    assert len(lines) == len(rows) and all(json.loads(x)["variant"] for x in lines)
+
+
+def test_parallel_runs_really_overlap(monkeypatch):
+    import threading
+    import time
+
+    state = {"now": 0, "peak": 0}
+    lock = threading.Lock()
+
+    def fake_run_variant(variant, target_dir, client=None, knowledge=None):
+        with lock:
+            state["now"] += 1
+            state["peak"] = max(state["peak"], state["now"])
+        time.sleep(0.05)
+        with lock:
+            state["now"] -= 1
+        return {"status": "ok", "spans": [], "titles": [], "cost": 0.0, "seconds": 0.0,
+                "in_tokens": 0, "out_tokens": 0, "gate_failures": 0}
+
+    monkeypatch.setattr(ev, "run_variant", fake_run_variant)
+    ts = ev.build_targets(TRUTH, MANIFEST, "heldout", None)
+    ev.run_all(ts, ["single", "graph_noverify"], 1, dry_run=True, workers=4, log=lambda *_: None)
+    assert 2 <= state["peak"] <= 4  # concurrent, and never above the cap

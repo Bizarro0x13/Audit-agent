@@ -17,8 +17,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -145,7 +147,7 @@ def run_variant(variant: str, target_dir: Path, client=None, knowledge: Path | N
 def run_all(targets: list[Target], variants: list[str], repeats: int, dry_run: bool = False,
             client_factory: Callable[[], object] | None = None, log=print,
             budget_usd: float | None = None, sink: Path | None = None,
-            run_offset: int = 0) -> list[dict]:
+            run_offset: int = 0, workers: int = 1) -> list[dict]:
     """One row per (target, variant, repeat). A failed run is a row with status != ok.
 
     Repeats are the OUTER loop, so every target and variant finishes repeat i before repeat i+1
@@ -153,28 +155,41 @@ def run_all(targets: list[Target], variants: list[str], repeats: int, dry_run: b
     previous repeat would exceed it; the skipped repeats simply show as unused in the table.
     Each finished row is appended to `sink` (jsonl) so a crash loses nothing.
     `run_offset` numbers the repeats from that index, so an extra repeat or a rerun can be merged
-    into earlier results (see merge_rows)."""
+    into earlier results (see merge_rows).
+    `workers` > 1 runs the audits of one repeat concurrently (each audit has its own in-memory
+    store and temp folder, so nothing is shared). Rows are returned in submission order, so the
+    result does not depend on which audit finishes first. The budget check still happens between
+    repeats only, so a repeat in flight can overshoot by at most one repeat's cost."""
     rows: list[dict] = []
     spent = last_repeat_cost = 0.0
+    lock = threading.Lock()
     for n in range(repeats):
         i = run_offset + n
         if budget_usd is not None and n > 0 and spent + last_repeat_cost > budget_usd:
             log(f"budget ${budget_usd:.2f} would be exceeded by repeat {i}; stopping after "
                 f"{n} repeat(s), spent ${spent:.2f}")
             break
-        repeat_cost = 0.0
-        for t in targets:
-            for variant in variants:
-                target_dir = stage(t, dry_run)
-                r = run_variant(variant, target_dir, client_factory() if client_factory else None)
-                row = make_row(variant, t, i, r)
-                rows.append(row)
-                repeat_cost += row["cost"]
+        def one(t: Target, variant: str, i: int = i) -> dict:
+            target_dir = stage(t, dry_run)
+            r = run_variant(variant, target_dir, client_factory() if client_factory else None)
+            row = make_row(variant, t, i, r)
+            with lock:  # one writer at a time: jsonl lines and log lines must not interleave
                 if sink is not None:
                     with sink.open("a") as fh:
                         fh.write(json.dumps(row) + "\n")
                 log(f"{variant:19} {t.name:10} run{i}: {row['status']} found {row['found']} "
                     f"cost ${row['cost']:.3f} {row['seconds']:.0f}s")
+            return row
+
+        jobs = [(t, v) for t in targets for v in variants]
+        if workers > 1:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = [pool.submit(one, t, v) for t, v in jobs]
+                repeat_rows = [f.result() for f in futures]
+        else:
+            repeat_rows = [one(t, v) for t, v in jobs]
+        rows += repeat_rows
+        repeat_cost = sum(r["cost"] for r in repeat_rows)
         spent += repeat_cost
         last_repeat_cost = repeat_cost
         log(f"-- repeat {i} done, cost ${repeat_cost:.2f}, total ${spent:.2f}")
@@ -423,6 +438,8 @@ def main(argv: list[str] | None = None) -> None:
                     help="jsonl of earlier rows to merge with this run's rows")
     ap.add_argument("--render-only", type=Path, default=None,
                     help="do not run anything: render results from this jsonl of rows")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="audits to run at the same time (try 4-6; mind the API rate limit)")
     ap.add_argument("--budget-usd", type=float, default=None,
                     help="stop starting new repeats once total spend would exceed this")
     args = ap.parse_args(argv)
@@ -463,7 +480,8 @@ def main(argv: list[str] | None = None) -> None:
     sink = out_dir / "rows.partial.jsonl"
     sink.write_text("")
     rows = run_all(targets, variants, args.repeats, args.dry_run, factory,
-                   budget_usd=args.budget_usd, sink=sink, run_offset=args.run_offset)
+                   budget_usd=args.budget_usd, sink=sink, run_offset=args.run_offset,
+                   workers=args.workers)
     total_repeats = args.run_offset + args.repeats
     if args.merge_rows is not None:
         old = [json.loads(x) for x in args.merge_rows.read_text().splitlines() if x.strip()]
